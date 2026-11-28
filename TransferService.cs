@@ -14,15 +14,15 @@ public class TransferService
 
         // Perform the transfer logic here
 
-        await Task.Delay(Random.Shared.Next(2000, 5000)); // Simulate some async operation
+        await Task.Delay(Random.Shared.Next(3000, 5000)); // Simulate some async operation
 
-        Console.WriteLine($"Request Id : {request.RequestId}, Transferring {request.Amount} from {request.FromMobileNo} to {request.ToMobileNo}");
+        Console.WriteLine($"{DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.ffff tt")} | Request Id : {request.RequestId}, Transferring {request.Amount} from {request.FromMobileNo} to {request.ToMobileNo}");
 
-        await Task.Delay(Random.Shared.Next(2000, 5000)); // Simulate some async operation
+        await Task.Delay(Random.Shared.Next(2000, 6000)); // Simulate some async operation
 
         var response = new TransferResponse(true, $"Request Id : {request.RequestId}, Transfer successful.");
 
-        Console.WriteLine($"Request Id : {request.RequestId}, Transfer completed successfully.");
+        Console.WriteLine($"{DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.ffff tt")} | Request Id : {request.RequestId}, Transfer completed successfully.");
 
         return response;
     }
