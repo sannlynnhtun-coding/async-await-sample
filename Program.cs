@@ -17,13 +17,28 @@ TransferRequest request2 = new TransferRequest
 };
 
 TransferService service = new TransferService();
-//var task = service.Execute(request1);
-//var task2 = service.Execute(request2);
+var taskNo1 = service.Execute(request1);
+var taskNo2 = service.Execute(request2);
+
+
+
+
+
+
+
+
+
+
+
+Console.ReadLine();
 
 HttpClient client = new HttpClient();
+// 5 sec
 var httpResponse = client.GetAsync("https://fake-birds-apis.vercel.app/api/v1/birds"); // 3sec
 
+// 3 sec
 var response1 = await service.Execute(request1);
+// 3 sec
 var response2 = await service.Execute(request2);
 
 var task1 = service.Execute(request1); // 3 sec
@@ -40,26 +55,25 @@ else
     Console.WriteLine($"Failed to fetch birds data. Status Code: {birdsResponse.StatusCode}");
 }
 
-await Task.WhenAll(task1, task2); // 5 sec
+//await Task.WhenAll(task1, task2); // 5 sec
 
-if(task1.Result.IsSuccess)
-{
-    Console.WriteLine(task1.Result.Message);
-}
-else
-{
-    Console.WriteLine(task1.Result.Message);
-}
+//if(task1.Result.IsSuccess)
+//{
+//    Console.WriteLine(task1.Result.Message);
+//}
+//else
+//{
+//    Console.WriteLine(task1.Result.Message);
+//}
 
-if (task2.Result.IsSuccess)
-{
-    Console.WriteLine(task2.Result.Message);
-}
-else
-{
-    Console.WriteLine(task2.Result.Message);
-}
-
+//if (task2.Result.IsSuccess)
+//{
+//    Console.WriteLine(task2.Result.Message);
+//}
+//else
+//{
+//    Console.WriteLine(task2.Result.Message);
+//}
 
 Console.WriteLine($"Final Message");
 
