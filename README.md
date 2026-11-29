@@ -14,6 +14,24 @@ The console pauses twice for input. At the first pause, let the transfer logs ap
 
 ## Workflow
 
+```mermaid
+flowchart TD
+    A["Create two transfer requests"] --> B["Start both transfers"]
+    B --> C["Pause for Enter while transfers can overlap"]
+    C --> D["Start the birds HTTP request"]
+    D --> E["Await the first transfer"]
+    E --> F["Start and await the second transfer"]
+    F --> G["Start another pair of transfers"]
+    G --> H["Await the birds response"]
+    H --> I{"Successful HTTP status?"}
+    I -->|Yes| J["Print the response body"]
+    I -->|No| K["Print the HTTP status"]
+    J --> L["Print the final message and wait for Enter to exit"]
+    K --> L
+    D -.-> M["HTTP can progress during the transfers"]
+    G -.-> N["The last pair can still be running at the final message"]
+```
+
 1. [Program.cs](Program.cs) creates two transfer requests and starts both by calling `TransferService.Execute` twice before awaiting either task. Their delays can overlap while the console waits for Enter. Compare the timestamps and request IDs to see how their logs interleave.
 2. After the first pause, the program starts the birds HTTP request and saves its task. It then awaits two more transfers one at a time. The second transfer starts after the first finishes, while the HTTP request can make progress during both.
 3. The program starts another pair of transfer tasks, then awaits the birds response and prints the response body or HTTP status. The `Task.WhenAll` call and result printing for the last pair are commented out. The final message can appear while those transfers are still running.
